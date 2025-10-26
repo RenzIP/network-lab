@@ -33,6 +33,8 @@ func RegisterRoutes(app *fiber.App) {
 	// Net tools
 	api.Get("/net/ping", nettools.PingHandler)
 	api.Get("/net/traceroute", nettools.TracerouteHandler)
+	api.Get("/net/bw/download", nettools.BandwidthDownloadHandler)
+	api.Post("/net/bw/upload", nettools.BandwidthUploadHandler)
 
 	// Scan
 	api.Get("/scan/tcp", nettools.TCPScanHandler)

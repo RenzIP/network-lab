@@ -13,10 +13,11 @@ import (
 func main() {
 	_ = godotenv.Load()
 
-	app := fiber.New(fiber.Config{
-		ServerHeader: "Network-Lab",
-		AppName:      "Network Lab v0.1",
-	})
+    app := fiber.New(fiber.Config{
+        ServerHeader: "Network-Lab",
+        AppName:      "Network Lab v0.1",
+        BodyLimit:    100 * 1024 * 1024, // allow up to 100MB uploads for bandwidth test
+    })
 
 	httpserver.RegisterMiddleware(app)
 	httpserver.RegisterRoutes(app)

@@ -2,43 +2,115 @@
 <html>
 <head>
   <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Network Lab</title>
   <link rel="stylesheet" href="/static/style.css"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 </head>
 <body>
-  <h1>Network Lab</h1>
-  <section>
-    <h2>IP/CIDR</h2>
-    <input id="cidr" placeholder="192.168.1.10/24"/>
-    <button onclick="cidrCalc()">Hitung</button>
-    <pre id="cidrOut"></pre>
-  </section>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Network Lab</h1>
+        <div class="subtitle">Alat bantu jaringan: IP/CIDR, DNS, Scan TCP, dan WebSocket.</div>
+      </div>
+    </div>
 
-  <section>
-    <h2>DNS Lookup</h2>
-    <input id="dnsName" placeholder="example.com"/>
-    <select id="dnsType">
-      <option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option>
-    </select>
-    <button onclick="dnsLookup()">Lookup</button>
-    <pre id="dnsOut"></pre>
-  </section>
+    <section>
+      <h2>IP/CIDR</h2>
+      <div class="hint">Masukkan IP dengan prefix. Contoh: 192.168.1.10/24</div>
+      <div class="controls">
+        <input id="cidr" placeholder="192.168.1.10/24"/>
+        <button class="btn" onclick="cidrCalc()">Hitung</button>
+      </div>
+      <pre class="output" id="cidrOut"></pre>
+    </section>
 
-  <section>
-    <h2>TCP Scan</h2>
-    <input id="scanHost" placeholder="scanme.nmap.org"/>
-    <input id="scanPorts" placeholder="1-1024"/>
-    <button onclick="tcpScan()">Scan</button>
-    <pre id="scanOut"></pre>
-  </section>
+    <section>
+      <h2>DNS Lookup</h2>
+      <div class="hint">Lookup cepat untuk A/AAAA/MX/TXT/NS/CNAME.</div>
+      <div class="controls">
+        <input id="dnsName" placeholder="example.com"/>
+        <select id="dnsType">
+          <option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option>
+        </select>
+        <button class="btn" onclick="dnsLookup()">Lookup</button>
+      </div>
+      <pre class="output" id="dnsOut"></pre>
+    </section>
 
-  <section>
-    <h2>WebSocket Echo</h2>
-    <input id="wsMsg" placeholder="Type message"/>
-    <button onclick="wsSend()">Send</button>
-    <pre id="wsOut"></pre>
-  </section>
+    <section>
+      <h2>My IP</h2>
+      <div class="hint">Melihat IP publik (menurut server) dan header terkait.</div>
+      <div class="controls">
+        <button class="btn" onclick="ipMe()">Lihat IP Saya</button>
+      </div>
+      <pre class="output" id="ipMeOut"></pre>
+    </section>
 
-  <script src="/static/app.js"></script>
+    <section>
+      <h2>Ping</h2>
+      <div class="hint">Cek latensi ke host/ IP. Default 3 packet.</div>
+      <div class="controls">
+        <input id="pingHost" placeholder="1.1.1.1 atau example.com"/>
+        <input id="pingCount" placeholder="3"/>
+        <button class="btn" onclick="netPing()">Ping</button>
+      </div>
+      <pre class="output" id="pingOut"></pre>
+    </section>
+
+    <section>
+      <h2>Traceroute</h2>
+      <div class="hint">Lacak jalur rute ke host.</div>
+      <div class="controls">
+        <input id="traceHost" placeholder="1.1.1.1 atau example.com"/>
+        <input id="traceMax" placeholder="20"/>
+        <button class="btn" onclick="netTrace()">Trace</button>
+      </div>
+      <pre class="output" id="traceOut"></pre>
+    </section>
+
+    <section>
+      <h2>TCP Scan</h2>
+      <div class="hint">Contoh host: scanme.nmap.org — Port: 1-1024 atau 22,80,443</div>
+      <div class="controls">
+        <input id="scanHost" placeholder="scanme.nmap.org"/>
+        <input id="scanPorts" placeholder="1-1024"/>
+        <button class="btn" onclick="tcpScan()">Scan</button>
+      </div>
+      <pre class="output" id="scanOut"></pre>
+    </section>
+
+    <section>
+      <h2>Bandwidth Test</h2>
+      <div class="hint">Uji kecepatan download dan upload dari/ke server ini.</div>
+      <div class="controls">
+        <select id="bwSize">
+          <option value="5">5 MB</option>
+          <option value="10" selected>10 MB</option>
+          <option value="25">25 MB</option>
+          <option value="50">50 MB</option>
+        </select>
+        <button class="btn" onclick="bwDownload()">Download Test</button>
+        <button class="btn" onclick="bwUpload()">Upload Test</button>
+      </div>
+      <pre class="output" id="bwOut"></pre>
+    </section>
+
+    <section>
+      <h2>WebSocket Echo</h2>
+      <div class="hint">Kirim pesan untuk melihat echo dari server.</div>
+      <div class="controls">
+        <input id="wsMsg" placeholder="Ketik pesan"/>
+        <button class="btn" onclick="wsSend()">Kirim</button>
+      </div>
+      <pre class="output" id="wsOut"></pre>
+    </section>
+
+    <div class="footer">© Network Lab</div>
+  </div>
+
+  <script src="/static/app.js?v=20251026"></script>
 </body>
 </html>
